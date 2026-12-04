@@ -130,16 +130,30 @@ example, with bash:
 $ echo source ~/my-program-completion.sh >> ~/.bashrc
 ```
 
+With zsh, you can also save the script as `_my-program` in one of the directories in your
+`$fpath`, so that zsh's completion system loads it automatically:
+
+```bash
+$ ./my-program --generate-completion=zsh > ~/.zsh/completions/_my-program
+```
+
 You'll need to regenerate the completion script any time your command structure changes.
 
 ## Supported Functionality
 
-### Bash and Zsh
+### Bash
 
 Currently subcommand, option, and [command alias][command-aliases] names can be completed, as well as
 values for options and arguments. `choice` parameters are completed with their possible values.
 Other parameter types are completed as file or directory names.
 [`Context.allowInterspersedArgs`][allowInterspersedArgs] is supported.
+
+### Zsh
+
+The zsh script uses zsh's native completion system. It supports the same features as the bash
+script, and also shows the help of options and subcommands next to their names.
+
+Options whose names don't start with `-` or `+` are not completed.
 
 ### Fish
 
@@ -170,9 +184,9 @@ for the given parameter.
 If you just want to call another script or binary that prints all possible completion words to
 stdout, you can use [fromStdout].
 
-Both Bash and ZSH scripts use Bash's Programmable Completion system (ZSH via a comparability layer).
-The string returned from [generator] should be the body of a function that will be passed to
-`compgen -F`.
+For Bash and Zsh, the string returned from [generator] should be the body of a bash function that
+will be passed to `compgen -F`. Zsh runs that function through its bash compatibility layer,
+`bashcompinit`.
 
 Specifically, you should set the variable `COMPREPLY` to the completion(s) for the current word
 being typed. The word being typed can be retrieved from the `COMP_WORDS` array at index
@@ -216,7 +230,7 @@ If you have arguments that occur after a `multiple` argument, those arguments wo
 autocompleted. Partial command lines are ambiguous in those situations, and Clikt assumes that
 you're trying to complete the `multiple` argument rather than the later ones.
 
-Bash must be at least version 3, or Zsh must be at least version 4.1.
+Bash must be at least version 3, or Zsh must be at least version 5.0.
 
 
 [CliktCommand]:          api/clikt/com.github.ajalt.clikt.core/-clikt-command/index.html

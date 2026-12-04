@@ -13,15 +13,8 @@ object CompletionGenerator {
     fun generateCompletionForCommand(command: BaseCliktCommand<*>, shell: String): String {
         return when (shell.trim().lowercase()) {
             "fish" -> FishCompletionGenerator.generateFishCompletion(command = command)
-            "zsh" -> BashCompletionGenerator.generateBashOrZshCompletion(
-                command = command,
-                zsh = true
-            )
-
-            else -> BashCompletionGenerator.generateBashOrZshCompletion(
-                command = command,
-                zsh = false
-            )
+            "zsh" -> ZshCompletionGenerator.generateZshCompletion(command = command)
+            else -> BashCompletionGenerator.generateBashCompletion(command = command)
         }
     }
 }

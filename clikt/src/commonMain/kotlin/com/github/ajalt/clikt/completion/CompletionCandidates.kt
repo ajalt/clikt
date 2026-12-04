@@ -30,9 +30,9 @@ sealed class CompletionCandidates {
      *
      * ## Bash/ZSH
      *
-     * Both Bash and ZSH scripts use Bash's Programmable Completion system (ZSH via a comparability
-     * layer). The string returned from [generator] should be the body of a function that will be
-     * passed to `compgen -F`.
+     * For both Bash and ZSH, the string returned from [generator] should be the body of a bash
+     * function that will be passed to `compgen -F`. ZSH runs that function through its bash
+     * compatibility layer, `bashcompinit`.
      *
      * Specifically, you should set the variable `COMPREPLY` to the completion(s) for the current
      * word being typed. The word being typed can be retrieved from the `COMP_WORDS` array at index

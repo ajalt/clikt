@@ -235,6 +235,43 @@ class RangeTest {
             .formattedMessage shouldBe "invalid value for W: 10 is not in the valid range of 7 to 8."
     }
 
+    @[Test JsName("restrictTo_single_value_range")]
+    fun `restrictTo single value range`() {
+        class C : TestCommand() {
+            val x by option("-x", "--xx").int().restrictTo(5..5)
+            val y by option("-y", "--yy").int().restrictTo(min = 5, max = 5)
+        }
+
+        C().apply {
+            parse("")
+            x shouldBe null
+            y shouldBe null
+        }
+        C().apply {
+            parse("-x5 -y5")
+            x shouldBe 5
+            y shouldBe 5
+        }
+        shouldThrow<BadParameterValue> { C().parse("-x6") }
+            .formattedMessage shouldBe "invalid value for -x: 6 is not in the valid range of 5 to 5."
+    }
+
+    @[Test JsName("restrictTo_single_value_range_clamp")]
+    fun `restrictTo single value range clamp`() = forAll(
+        row("-x4", 5),
+        row("-x5", 5),
+        row("-x6", 5)
+    ) { argv, expected ->
+        class C : TestCommand() {
+            val x by option("-x").int().restrictTo(5..5, clamp = true)
+            override fun run_() {
+                x shouldBe expected
+            }
+        }
+
+        C().parse(argv)
+    }
+
     @[Test JsName("restrictTo_argument_clamp")]
     fun `restrictTo argument clamp`() {
         class C : TestCommand() {

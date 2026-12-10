@@ -9,7 +9,7 @@ import com.github.ajalt.clikt.parameters.transform.TransformContext
 private fun <T : Comparable<T>> TransformContext.checkRange(
     it: T, min: T?, max: T?, clamp: Boolean,
 ): T {
-    require(min == null || max == null || min < max) { "min must be less than max" }
+    require(min == null || max == null || min <= max) { "min must be less than or equal to max" }
     if (clamp) {
         if (min != null && it < min) return min
         if (max != null && it > max) return max
